@@ -194,18 +194,24 @@ void TubeTremoloAudioProcessorEditor::paint(juce::Graphics& g)
 
     const bool isPowered = processor.apvts.getRawParameterValue("bypass")->load() < 0.5f;
 
-    const float ledX = 1096.0f * kUiScale;
-    const float ledY = 629.0f * kUiScale;
-    const float ledW = 32.0f * kUiScale;
-    const float ledH = 32.0f * kUiScale;
+    const float imageWidth = 1380.0f;
+    const float imageHeight = 752.0f;
+    const float scaleX = (float) getWidth() / imageWidth;
+    const float scaleY = (float) getHeight() / imageHeight;
+    const float scaleR = juce::jmin(scaleX, scaleY);
+
+    const float ledX = 1096.0f * scaleX;
+    const float ledY = 629.0f * scaleY;
+    const float ledW = 32.0f * scaleX;
+    const float ledH = 32.0f * scaleY;
 
     if (isPowered)
     {
         g.setColour(juce::Colour(0xFFFFAA00).withAlpha(0.85f));
         g.fillEllipse(ledX, ledY, ledW, ledH);
         g.setColour(juce::Colour(0xFFFFAA00).withAlpha(0.25f));
-        g.fillEllipse((ledX - 10.0f * kUiScale), (ledY - 10.0f * kUiScale),
-                      ledW + 20.0f * kUiScale, ledH + 20.0f * kUiScale);
+        g.fillEllipse(ledX - 10.0f * scaleX, ledY - 10.0f * scaleY,
+                      ledW + 20.0f * scaleX, ledH + 20.0f * scaleY);
     }
     else
     {
@@ -213,18 +219,23 @@ void TubeTremoloAudioProcessorEditor::paint(juce::Graphics& g)
         g.fillEllipse(ledX, ledY, ledW, ledH);
     }
 
-    const float switchX = 1327.0f * kUiScale;
-    const float switchY = (isPowered ? 700.0f : 685.0f) * kUiScale;
+    const float switchX = 1327.0f * scaleX;
+    const float switchY = (isPowered ? 700.0f : 685.0f) * scaleY;
     g.setColour(juce::Colour(0xFF888888));
-    g.fillRoundedRectangle(switchX - 7.0f * kUiScale, switchY - 16.0f * kUiScale,
-                           14.0f * kUiScale, 32.0f * kUiScale, 4.0f * kUiScale);
+    g.fillRoundedRectangle(switchX - 7.0f * scaleX, switchY - 16.0f * scaleY,
+                           14.0f * scaleX, 32.0f * scaleY, 4.0f * scaleR);
     g.setColour(juce::Colour(0xFF444444));
-    g.drawRoundedRectangle(switchX - 7.0f * kUiScale, switchY - 16.0f * kUiScale,
-                           14.0f * kUiScale, 32.0f * kUiScale, 4.0f * kUiScale, 1.5f * kUiScale);
+    g.drawRoundedRectangle(switchX - 7.0f * scaleX, switchY - 16.0f * scaleY,
+                           14.0f * scaleX, 32.0f * scaleY, 4.0f * scaleR, 1.5f * scaleR);
 }
 
 void TubeTremoloAudioProcessorEditor::resized()
 {
+    const float imageWidth = 1380.0f;
+    const float imageHeight = 752.0f;
+    const float scaleX = (float) getWidth() / imageWidth;
+    const float scaleY = (float) getHeight() / imageHeight;
+
     auto scale = [](float value) { return (int) std::round(value * kUiScale); };
     const int knobSize = scale(90.0f);
     const int knobHeight = knobSize + scale(20.0f);
@@ -238,5 +249,8 @@ void TubeTremoloAudioProcessorEditor::resized()
     buttonTriangle.setBounds(scale(600.0f), scale(520.0f), scale(120.0f), scale(36.0f));
     buttonWarped.setBounds(scale(750.0f), scale(520.0f), scale(120.0f), scale(36.0f));
 
-    powerToggle.setBounds(scale(1310.0f), scale(685.0f), scale(50.0f), scale(60.0f));
+    powerToggle.setBounds((int) std::round(1310.0f * scaleX),
+                          (int) std::round(685.0f * scaleY),
+                          (int) std::round(50.0f * scaleX),
+                          (int) std::round(60.0f * scaleY));
 }
