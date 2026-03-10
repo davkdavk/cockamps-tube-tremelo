@@ -54,8 +54,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $version = $env:GITHUB_REF_NAME
-          Compress-Archive -Path build/TubeTremolo_artefacts/Release/VST3/TubeTremolo.vst3 \
-            -DestinationPath "dist/CockAmps-Tube-Tremelo-Windows-$version.zip" -Force
+          Compress-Archive -Path "build/TubeTremolo_artefacts/Release/VST3/TubeTremolo.vst3" -DestinationPath "dist/CockAmps-Tube-Tremelo-Windows-$version.zip" -Force
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
